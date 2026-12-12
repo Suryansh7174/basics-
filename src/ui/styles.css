@@ -1,0 +1,650 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  --bg-paper: #F5F4F0;
+  --bg-rail: #ECEAE3;
+  --bg-surface: #FAF9F6;
+  --gridline: #E2E0D8;
+  --border-hair: #CCC9BD;
+  --border-strong: #9E9A8D;
+  --ink: #1C1F24;
+  --ink-muted: #4A505B;
+  --ink-subtle: #646B76;
+
+  /* Exact Domain Ramp & Status Tokens */
+  --flood-light: #0EA5E9;
+  --flood-deep: #1E3A8A;
+  --fire-light: #F59E0B;
+  --fire-deep: #B91C1C;
+  --exit-safe: #15803D;
+  --agent-moving: #111827;
+  --agent-congested: #DC2626;
+  --accent-ops: #0F4C81;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100vw;
+  background: var(--bg-paper);
+}
+
+/* Top Telemetry & Transport Bar */
+.ops-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 2px 12px;
+  background: var(--bg-rail);
+  border-bottom: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.ops-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ops-brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ops-brand-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.ops-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ops-metrics-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.metric-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.metric-chip-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.metric-chip-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.metric-chip-val.is-danger {
+  color: var(--agent-congested);
+}
+
+.metric-chip-val.is-safe {
+  color: var(--exit-safe);
+}
+
+/* Interactive Controls — strict >= 44px touch targets */
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.ctrl-btn:active:not(:disabled) {
+  background: var(--gridline);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ctrl-btn.is-primary {
+  background: var(--ink);
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+
+.ctrl-btn.is-primary:hover:not(:disabled) {
+  background: #2D323A;
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+
+.ctrl-btn.is-active {
+  background: var(--accent-ops);
+  color: #FFFFFF;
+  border-color: var(--accent-ops);
+}
+
+.ctrl-btn.is-active:hover:not(:disabled) {
+  background: #0C3B66;
+  color: #FFFFFF;
+  border-color: #092D4E;
+}
+
+.ctrl-btn.is-danger-active {
+  background: var(--fire-deep);
+  color: #FFFFFF;
+  border-color: var(--fire-deep);
+}
+
+.ctrl-btn.is-danger-active:hover:not(:disabled) {
+  background: #991B1B;
+  color: #FFFFFF;
+  border-color: #7F1D1D;
+}
+
+.ctrl-select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 240px;
+}
+
+/* Main Workspace: >= 70% Canvas Stage + Compact Inspector Rail */
+.workspace-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.canvas-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--gridline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gridline) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.canvas-viewport {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.canvas-viewport.is-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.canvas-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-box {
+  display: flex;
+  flex-direction: column;
+  width: min(100cqw, calc((100cqh - 32px) * 1.5));
+  max-width: 100%;
+}
+
+.canvas-frame-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 4px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hair);
+  border-bottom: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.canvas-frame-stats {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.sim-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--ink);
+  background: var(--bg-paper);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Canvas Bottom Drafting Toolbar & Legend */
+.canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--bg-rail);
+  border-top: 1px solid var(--border-hair);
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.legend-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+}
+
+.swatch.is-circle {
+  border-radius: 50%;
+}
+
+/* Right Inspector Rail (324px on 1280px = 25.3%, leaving ~74.7% width for canvas stage) */
+.inspector-rail {
+  width: 324px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-rail);
+  border-left: 1px solid var(--border-strong);
+  min-height: 0;
+}
+
+.rail-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.rail-tab-btn {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: none;
+  border-right: 1px solid var(--border-hair);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-align: center;
+}
+
+.rail-tab-btn:last-child {
+  border-right: none;
+}
+
+.rail-tab-btn.is-active {
+  background: var(--ink);
+  color: var(--bg-paper);
+}
+
+.rail-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dense Engineering Panels inside Rail */
+.panel-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hair);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--gridline);
+  padding-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.kpi-cell {
+  border: 1px solid var(--gridline);
+  background: var(--bg-paper);
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.kpi-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.latency-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  font-size: 11px;
+  padding-top: 4px;
+  border-top: 1px solid var(--gridline);
+}
+
+/* Sliders with full 44px touch targets */
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+}
+
+.slider-input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+/* Equations Box */
+.eq-box {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: var(--bg-paper);
+  border: 1px solid var(--gridline);
+  padding: 7px 8px;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-hair);
+  padding: 5px 6px;
+  text-align: right;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.data-table th {
+  background: var(--bg-rail);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--gridline);
+  border: 1px solid var(--border-hair);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--exit-safe);
+  transition: width 120ms linear;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tablet Landscape (OnePlus Pad Lite 1280x800) & Narrower Desktops */
+@media (max-width: 1100px) {
+  .ops-brand-sub {
+    display: none;
+  }
+  .inspector-rail {
+    width: 300px;
+  }
+}
+
+/* Mobile / Portrait Phone (Oppo Reno 12: 390x844) */
+@media (max-width: 899px) {
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .ops-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .ops-transport {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ctrl-select {
+    max-width: none;
+    flex: 1 1 160px;
+  }
+
+  .ops-metrics-strip {
+    justify-content: space-between;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-hair);
+    gap: 6px;
+  }
+
+  .metric-chip {
+    align-items: flex-start;
+  }
+
+  .workspace-body {
+    flex-direction: column;
+  }
+
+  .canvas-viewport {
+    padding: 6px;
+    min-height: 0;
+  }
+
+  .canvas-viewport.is-split {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .canvas-frame {
+    height: auto;
+    container-type: normal;
+  }
+
+  .canvas-box {
+    width: 100%;
+  }
+
+  .sim-canvas {
+    aspect-ratio: 3 / 2;
+    height: auto;
+  }
+
+  .inspector-rail {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .rail-content {
+    overflow-y: visible;
+  }
+}
